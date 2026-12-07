@@ -1,43 +1,36 @@
 package tn.esprit.asi.autoloc.entities;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.math.BigDecimal;
-import java.sql.ClientInfoStatus;
 import java.util.List;
-import java.util.Set;
 
 @Entity
-@Table(name = "vehicule")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Vehicule {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idVehicule;
-
-    private String immatriculation;
-    private String marque;
-    private String modele;
-
+    long idVehicule;
+    String immatriculation;
+    String marque;
+    String modele;
     @Enumerated(EnumType.STRING)
-    private CategorieVehicule categorie;
-
-    private BigDecimal tarifJournalier;
-
-    @Enumerated(EnumType.STRING)
-    private StatutVehicule statut;
-
-    @ManyToOne
-    private Agence agence;
-
-    @OneToMany(mappedBy = "vehicule")
-    private List<Reservation> reservations;
-
-    @OneToMany(mappedBy = "vehicule")
-    private List<Maintenance> maintenances;
-
+    CategorieVehicule categorie;
+    BigDecimal tarifJournalier;
+    StatutVehicule statut;
+    @OneToMany (mappedBy = "vehicule")
+    List <Reservation> reservation;
     @ManyToMany
-    List<Equipement> equipements;
+    List <Equipement> equipements;
+    @ManyToOne
+    Agence agence;
 
 
-    // Getters et Setters
 }

@@ -1,29 +1,31 @@
 package tn.esprit.asi.autoloc.entities;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "client")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Client {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idClient;
-
+    long idClient;
     private String nom;
     private String prenom;
     private String email;
     private String telephone;
     private String numPermis;
-    private LocalDate dateInscription;
-
-    @OneToMany(mappedBy = "client")
-    private List<Reservation> reservations;
-
-    public Client() {
-    }
-
-    // Getters et Setters
+    LocalDate dateInscription;
+    @OneToMany (mappedBy = "client")
+    List <Reservation> reservation;
 }

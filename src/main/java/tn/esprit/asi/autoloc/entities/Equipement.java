@@ -1,23 +1,23 @@
 package tn.esprit.asi.autoloc.entities;
 
 import jakarta.persistence.*;
-import java.util.Set;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.List;
 
 @Entity
-@Table(name = "equipement")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Equipement {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idEquipement;
-
-    private String libelle;
-
-    @ManyToMany(mappedBy = "equipements")
-    private Set<Vehicule> vehicules;
-
-    public Equipement() {
-    }
-
-    // Getters et Setters
+    long idEquipement;
+    String libelle;
+    @ManyToMany (mappedBy = "equipements")
+    List<Vehicule> vehicules;
 }

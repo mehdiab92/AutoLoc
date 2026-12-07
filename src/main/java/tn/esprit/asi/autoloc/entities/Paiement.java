@@ -1,29 +1,28 @@
 package tn.esprit.asi.autoloc.entities;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
+import java.time.LocalDateTime;
 @Entity
-@Table(name = "paiement")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Paiement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idPaiement;
-
-    private BigDecimal montant;
-
-    private LocalDate datePaiement;
-
+    long idPaiement;
+    BigDecimal montant;
+    LocalDate datePaiement;
     @Enumerated(EnumType.STRING)
-    private ModePaiement modePaiement;
-
+    ModePaiement modePaiement;
     @ManyToOne
-    private Contrat contrat;
-
-    public Paiement() {
-    }
-
-    // Getters et Setters
+    Contrat contrat;
 }

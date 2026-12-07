@@ -1,4 +1,9 @@
 package tn.esprit.asi.autoloc.repositories;
 
-public interface VehiculeRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import tn.esprit.asi.autoloc.entities.Vehicule;
+@Repository
+
+public interface VehiculeRepository extends JpaRepository<Vehicule,Long> {
 }
