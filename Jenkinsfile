@@ -1,6 +1,11 @@
-
 pipeline {
     agent any
+
+    environment {
+        DOCKERHUB_CREDS = credentials('dockerhub-credentials')
+        IMAGE_NAME = 'mehdiab92/autoloc'
+        IMAGE_TAG = "${env.BUILD_NUMBER}"
+    }
 
     stages {
         stage('Checkout') {
@@ -11,33 +16,40 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'mvnw.cmd clean package -DskipTests'
+                sh 'chmod +x mvnw'
+                sh './mvnw -B clean package -DskipTests'
             }
         }
 
         stage('Tests') {
             steps {
-                bat 'mvnw.cmd test'
+                sh './mvnw -B test'
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+                }
             }
         }
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t YOUR_DOCKERHUB_USERNAME/autoloc:latest .'
+                sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest ."
             }
         }
 
         stage('Docker Push') {
             steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub-credentials',
-                    usernameVariable: 'DOCKER_USER',
-                    passwordVariable: 'DOCKER_PASSWORD'
-                )]) {
-                    bat 'echo %DOCKER_PASSWORD% | docker login -u %DOCKER_USER% --password-stdin'
-                    bat 'docker push YOUR_DOCKERHUB_USERNAME/autoloc:latest'
-                }
+                sh 'echo $DOCKERHUB_CREDS_PSW | docker login -u $DOCKERHUB_CREDS_USR --password-stdin'
+                sh "docker push ${IMAGE_NAME}:${IMAGE_TAG}"
+                sh "docker push ${IMAGE_NAME}:latest"
             }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker logout || true'
         }
     }
 }
